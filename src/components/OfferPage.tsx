@@ -116,7 +116,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
               className="lg:col-span-7"
             >
               {evaluation && (
-                <p className="mb-3 text-sm font-medium text-[var(--mv-cta)]">
+                <p className="mb-3 text-sm font-medium text-[var(--mv-sage-deep)]">
                   Recomendado para o perfil: {evaluation.profile.title}
                 </p>
               )}
@@ -135,23 +135,24 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
                 <span aria-hidden="true">·</span>
                 <span>Acesso digital</span>
                 <span aria-hidden="true">·</span>
-                <span className="tabular-nums font-semibold text-[var(--mv-cta)]">
+                <span className="tabular-nums font-semibold text-[var(--mv-sage-deep)]">
                   {funnelConfig.priceFormatted}
                 </span>
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.97 }}
                   onClick={scrollToOffer}
-                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-2xl bg-[var(--mv-cta)] px-8 py-4 text-base font-semibold text-white shadow-md transition-all duration-200 hover:bg-[var(--mv-cta-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)] sm:w-auto whitespace-nowrap shrink-0"
+                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-2xl bg-[var(--mv-cta)] px-8 py-4 text-base font-bold text-white shadow-[0_10px_24px_-6px_rgba(216,87,18,0.45)] transition-all duration-150 hover:bg-[var(--mv-cta-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)] sm:w-auto"
                 >
                   <span>CONHECER A OFERTA COMPLETA</span>
                   <ArrowRight
-                    className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
-                </button>
+                </motion.button>
               </div>
             </motion.div>
 
@@ -195,7 +196,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
           </div>
 
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="text-xs font-semibold tracking-wide text-[var(--mv-cta)] sm:text-sm">
+            <p className="text-xs font-semibold tracking-wide text-[var(--mv-sage-deep)] sm:text-sm">
               Apresentação do material
             </p>
             <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-[var(--mv-ink-strong)] sm:text-3xl">
@@ -205,7 +206,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
             <div className="mt-7 divide-y divide-[var(--mv-ink)]/10 border-t border-b border-[var(--mv-ink)]/10">
               {MATERIAL_BENEFITS.map((item) => (
                 <div key={item.number} className="flex items-start gap-4 py-4">
-                  <span className="font-display text-base font-semibold text-[var(--mv-cta)] tabular-nums">
+                  <span className="font-display text-base font-semibold text-[var(--mv-sage-deep)] tabular-nums">
                     {item.number}.
                   </span>
                   <div>
@@ -230,7 +231,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-wide text-[var(--mv-cta)] sm:text-sm">
+            <p className="text-xs font-semibold tracking-wide text-[var(--mv-sage-deep)] sm:text-sm">
               Rotina real
             </p>
             <h2 className="mt-2 font-display text-2xl font-semibold text-[var(--mv-ink-strong)] sm:text-3xl">
@@ -247,12 +248,12 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
                   key={situation.tag}
                   className={`flex items-start gap-3.5 rounded-2xl border p-5 transition-colors ${
                     isMatchedFromQuiz
-                      ? 'border-[var(--mv-accent)] bg-[var(--mv-tint)]/45'
-                      : 'border-[var(--mv-ink)]/12 bg-[var(--mv-card)]'
+                      ? 'border-[var(--mv-accent)] bg-[var(--mv-tint)]'
+                      : 'border-[#EAE2D0] bg-white'
                   } ${index === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
                 >
                   <span
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--mv-tint)] text-[var(--mv-cta)]"
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--mv-tint)] text-[var(--mv-sage-deep)]"
                     aria-hidden="true"
                   >
                     <Check className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -262,7 +263,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
                       {situation.text}
                     </p>
                     {isMatchedFromQuiz && (
-                      <p className="mt-1.5 text-xs font-medium text-[var(--mv-cta)]">
+                      <p className="mt-1.5 text-xs font-medium text-[var(--mv-sage-deep)]">
                         Identificado no seu quiz
                       </p>
                     )}
@@ -297,7 +298,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex items-start gap-3 rounded-2xl bg-[var(--mv-surface)] p-4">
                 <BookOpen
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mv-cta)]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mv-sage-deep)]"
                   aria-hidden="true"
                 />
                 <div>
@@ -327,7 +328,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
 
               <div className="flex items-start gap-3 rounded-2xl bg-[var(--mv-surface)] p-4">
                 <Smartphone
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mv-cta)]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mv-sage-deep)]"
                   aria-hidden="true"
                 />
                 <div>
@@ -368,7 +369,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
         {/* Visual Showcase of the 4 Complementary Materials */}
         <div className="mt-10">
           <div className="mb-6 text-center">
-            <p className="text-xs font-semibold tracking-wide text-[var(--mv-cta)] sm:text-sm">
+            <p className="text-xs font-semibold tracking-wide text-[var(--mv-sage-deep)] sm:text-sm">
               Incluso no material completo
             </p>
             <h3 className="mt-1.5 font-display text-xl font-semibold text-[var(--mv-ink-strong)] sm:text-2xl">
@@ -382,13 +383,13 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
 
       {/* SEÇÃO 5 – OFERTA */}
       <section id="oferta-ebook" className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <div className="rounded-3xl border border-[var(--mv-accent)]/75 bg-gradient-to-b from-[var(--mv-card)] to-[var(--mv-tint)]/45 p-6 text-center shadow-md sm:p-12">
-          <p className="text-xs font-semibold tracking-wide text-[var(--mv-cta)] sm:text-sm">
+        <div className="rounded-[28px] border border-[#DFD8C5] bg-white p-6 text-center shadow-[0_14px_40px_-12px_rgba(62,43,33,0.10)] sm:p-12">
+          <p className="text-xs font-semibold tracking-wide text-[var(--mv-sage-deep)] sm:text-sm">
             eBook Digital · {funnelConfig.productName}
           </p>
 
           <h2 className="mt-2 font-display text-2xl font-semibold text-[var(--mv-ink-strong)] sm:text-4xl">
-            APROVEITE SOMENTE HOJE COM MATERIAL COMPLETO!
+            MATERIAL COMPLETO COM 4 BÔNUS INCLUSOS
           </h2>
 
           <ul className="mx-auto mt-7 grid max-w-2xl grid-cols-1 gap-2.5 text-left sm:grid-cols-2">
@@ -396,7 +397,7 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
               '500 RECEITAS',
               'CARDÁPIOS',
               'PLANNERS',
-              'GUIAS ALIMENTAR',
+              'GUIA ALIMENTAR',
               'TABELA DE ALIMENTOS',
             ].map((item, idx) => (
               <li
@@ -432,31 +433,31 @@ export const OfferPage: React.FC<OfferPageProps> = ({ evaluation }) => {
 
           <div className="mx-auto mt-8 max-w-md">
             {checkoutConfigured ? (
-              <a
+              <motion.a
                 href={checkoutHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                whileTap={{ scale: 0.97 }}
                 onClick={handleCheckoutClick}
-                className="group inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-2xl bg-[var(--mv-cta)] px-6 py-4 text-base font-bold tracking-wide text-white shadow-md transition-all duration-200 hover:bg-[var(--mv-cta-hover)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)]"
+                className="group inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-2xl bg-[var(--mv-cta)] px-6 py-4 text-base font-bold tracking-wide text-white shadow-[0_10px_24px_-6px_rgba(216,87,18,0.45)] transition-all duration-150 hover:bg-[var(--mv-cta-hover)] hover:shadow-[0_12px_28px_-6px_rgba(191,72,9,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)]"
               >
                 <span>QUERO MINHAS 500 RECEITAS!</span>
                 <ArrowRight
                   className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
-              </a>
+              </motion.a>
             ) : (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={handleCheckoutClick}
-                className="group inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-2xl bg-[var(--mv-cta)] px-6 py-4 text-base font-bold tracking-wide text-white shadow-md transition-all duration-200 hover:bg-[var(--mv-cta-hover)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)]"
+                className="group inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-2xl bg-[var(--mv-cta)] px-6 py-4 text-base font-bold tracking-wide text-white shadow-[0_10px_24px_-6px_rgba(216,87,18,0.45)] transition-all duration-150 hover:bg-[var(--mv-cta-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)]"
               >
                 <span>QUERO MINHAS 500 RECEITAS!</span>
                 <ArrowRight
                   className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
-              </button>
+              </motion.button>
             )}
 
             {checkoutNoticeVisible && !checkoutConfigured && (

@@ -6,7 +6,7 @@ interface EbookMockupProps {
   compact?: boolean;
 }
 
-const EBOOK_COVER_IMAGE = '/assets/aistudio/500_RECEITAS_e4ce84fe.png';
+const EBOOK_COVER_IMAGE = '/assets/aistudio/Capa_500_Receitas_-front_ef0be466.jpeg';
 
 export const EbookMockup: React.FC<EbookMockupProps> = ({ compact = false }) => {
   const [imageError, setImageError] = useState(false);
@@ -33,9 +33,8 @@ export const EbookMockup: React.FC<EbookMockupProps> = ({ compact = false }) => 
             <img
               src={EBOOK_COVER_IMAGE}
               alt="Capa do eBook digital MamyVitta — 500 Receitas para Introdução Alimentar"
-              referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
-              className="h-full w-full object-contain drop-shadow-[0_20px_36px_rgba(45,35,32,0.22)]"
+              className="h-full w-full rounded-2xl object-contain drop-shadow-[0_20px_36px_rgba(45,35,32,0.22)]"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border border-[var(--mv-ink)]/15 bg-[var(--mv-card)] p-6 text-center shadow-md">

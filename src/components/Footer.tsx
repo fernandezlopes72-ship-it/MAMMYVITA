@@ -7,7 +7,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
   return (
-    <footer className="border-t border-[var(--mv-ink)]/12 bg-[var(--mv-surface)]/75">
+    <footer className="border-t border-[#D8E1C8] bg-[#EEF3E3]/75 backdrop-blur-[2px]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 border-b border-[var(--mv-ink)]/10 pb-8 md:flex-row md:items-center">
           <div>

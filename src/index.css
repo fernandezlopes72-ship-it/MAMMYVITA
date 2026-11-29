@@ -2,19 +2,19 @@
 
 :root,
 :root[data-theme="salvia"] {
-  --mv-bg: #EAEFE6;
-  --mv-bg-glow-1: #C8DAC0;
-  --mv-bg-glow-2: #EFE0C9;
-  --mv-surface: #DFE8DA;
-  --mv-card: #FCFDF9;
-  --mv-tint: #C7DBBE;
-  --mv-accent: #6E9567;
-  --mv-cta: #436B46;
-  --mv-cta-hover: #355537;
-  --mv-sage: #86AD7D;
-  --mv-sage-deep: #345436;
-  --mv-ink: #4E5649;
-  --mv-ink-strong: #2A3327;
+  --mv-bg: #FCF8EE;
+  --mv-bg-glow-1: #E9F0DC;
+  --mv-bg-glow-2: #F7EEDB;
+  --mv-surface: #F3EFE2;
+  --mv-card: #FFFFFF;
+  --mv-tint: #EEF4E3;
+  --mv-accent: #6E8C4A;
+  --mv-cta: #D85712;
+  --mv-cta-hover: #BF4809;
+  --mv-sage: #D3DFC0;
+  --mv-sage-deep: #56703B;
+  --mv-ink: #645044;
+  --mv-ink-strong: #3E2B21;
   --mv-font-display: "Fraunces", Georgia, serif;
   --mv-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
@@ -96,9 +96,8 @@
 .mv-canvas-bg {
   background-color: var(--mv-bg);
   background-image:
-    radial-gradient(circle at 14% 12%, var(--mv-bg-glow-1) 0%, transparent 48%),
-    radial-gradient(circle at 86% 24%, var(--mv-bg-glow-2) 0%, transparent 46%),
-    radial-gradient(circle at 50% 88%, var(--mv-bg-glow-1) 0%, transparent 52%);
+    radial-gradient(ellipse 68% 36% at 18% 0%, var(--mv-bg-glow-1) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 32% at 86% 6%, var(--mv-bg-glow-2) 0%, transparent 70%);
 }
 
 /* Motion Design Keyframes (GPU transform & opacity only) */

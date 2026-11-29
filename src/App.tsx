@@ -268,7 +268,7 @@ export default function App() {
     confirmedTxId ? 'confirmed' : previewMode === 'open' ? 'offer' : view;
 
   return (
-    <div className="mv-canvas-bg relative flex min-h-screen flex-col text-[var(--mv-ink)]">
+    <div className="mv-canvas-bg relative flex min-h-screen flex-col overflow-x-hidden text-[var(--mv-ink)]">
       <AnimatedBackground theme={activeBgTheme} />
 
       <Header
@@ -308,6 +308,7 @@ export default function App() {
                   question={activeQuestion}
                   totalQuestions={QUIZ_QUESTIONS.length}
                   selectedOptionId={answers[activeQuestion.id]}
+                  babyAgeOptionId={answers['q1']}
                   onSelectOption={handleSelectOption}
                   onBack={handleQuizBack}
                   onContinue={handleQuizContinue}
@@ -332,6 +333,7 @@ export default function App() {
                 question={activeQuestion}
                 totalQuestions={QUIZ_QUESTIONS.length}
                 selectedOptionId={answers[activeQuestion.id]}
+                babyAgeOptionId={answers['q1']}
                 onSelectOption={handleSelectOption}
                 onBack={handleQuizBack}
                 onContinue={handleQuizContinue}

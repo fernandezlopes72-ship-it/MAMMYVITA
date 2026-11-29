@@ -47,7 +47,7 @@ export const FAQSection: React.FC = () => {
   return (
     <section id="duvidas" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mb-8 text-center sm:mb-10">
-        <p className="text-xs font-semibold tracking-wide text-[var(--mv-cta)] sm:text-sm">
+        <p className="text-xs font-semibold tracking-wide text-[var(--mv-sage-deep)] sm:text-sm">
           Esclarecimentos
         </p>
         <h2 className="mt-2 font-display text-2xl font-semibold text-[var(--mv-ink-strong)] sm:text-3xl">
@@ -55,7 +55,7 @@ export const FAQSection: React.FC = () => {
         </h2>
       </div>
 
-      <div className="divide-y divide-[var(--mv-ink)]/12 rounded-3xl border border-[var(--mv-ink)]/12 bg-[var(--mv-card)] px-5 sm:px-8">
+      <div className="divide-y divide-[var(--mv-ink)]/12 rounded-3xl border border-[#EAE2D0] bg-white px-5 shadow-xs sm:px-8">
         {FAQ_ITEMS.map((item) => {
           const isOpen = openId === item.id;
           const panelId = `${item.id}-panel`;
@@ -70,12 +70,12 @@ export const FAQSection: React.FC = () => {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggleItem(item.id)}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--mv-ink-strong)] transition-colors hover:text-[var(--mv-cta)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-cta)] sm:text-lg"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--mv-ink-strong)] transition-colors hover:text-[var(--mv-sage-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mv-accent)] sm:text-lg"
                 >
                   <span>{item.question}</span>
                   <ChevronDown
                     className={`h-5 w-5 shrink-0 text-[var(--mv-ink)] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[var(--mv-cta)]' : ''
+                      isOpen ? 'rotate-180 text-[var(--mv-sage-deep)]' : ''
                     }`}
                     aria-hidden="true"
                   />

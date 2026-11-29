@@ -335,6 +335,38 @@ export const PROFILES: Record<ProfileId, ProfileDefinition> = {
   },
 };
 
+export interface PhaseIllustration {
+  src: string;
+  alt: string;
+}
+
+export function getPhaseIllustration(q1OptionId?: string): PhaseIllustration {
+  switch (q1OptionId) {
+    case 'q1_8_9':
+      return {
+        src: '/assets/aistudio/mv-q-fase2-7-8m.png_4242ceda.jpeg',
+        alt: 'Ilustração de bebê comendo com colherzinha na fase de 8 a 9 meses',
+      };
+    case 'q1_10_11':
+      return {
+        src: '/assets/aistudio/mv-q-fase3-9-11m.png_6bb8187a.jpeg',
+        alt: 'Ilustração de bebê pegando alimentos em pedaços na fase de 10 a 11 meses',
+      };
+    case 'q1_12_plus':
+      return {
+        src: '/assets/aistudio/mv-q-fase4-12m.png_ac4700b2.jpeg',
+        alt: 'Ilustração de bebê à mesa compartilhando refeição em família na fase de 12 meses ou mais',
+      };
+    case 'q1_under_6':
+    case 'q1_6_7':
+    default:
+      return {
+        src: '/assets/aistudio/mv-q-fase1-6m.png_39c07413.jpeg',
+        alt: 'Ilustração de bebê experimentando as primeiras colheradas na fase inicial',
+      };
+  }
+}
+
 export interface QuizAnswers {
   [questionId: string]: string; // optionId
 }
@@ -343,6 +375,7 @@ export interface QuizEvaluation {
   profile: ProfileDefinition;
   scores: ProfileWeights;
   isUnderSixMonths: boolean;
+  babyAgeOptionId: string;
   babyAgeLabel: string;
   mainDifficultyLabel: string;
   availableTimeLabel: string;
@@ -415,6 +448,7 @@ export function evaluateQuiz(answers: QuizAnswers): QuizEvaluation {
     profile: PROFILES[winningProfileId],
     scores,
     isUnderSixMonths,
+    babyAgeOptionId: answers['q1'] ?? 'q1_6_7',
     babyAgeLabel: selectedOptions['q1']?.label ?? '',
     mainDifficultyLabel: selectedOptions['q3']?.label ?? 'Organizar novas ideias para as refeições.',
     availableTimeLabel: selectedOptions['q4']?.label ?? '',

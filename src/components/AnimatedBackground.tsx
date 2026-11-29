@@ -28,9 +28,9 @@ export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ theme })
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
       <div
-        className="absolute inset-0 transition-transform duration-500 ease-out"
+        className="absolute inset-0 transition-transform duration-700 ease-out"
         style={{
-          transform: `translate3d(${pointerOffset.x * 0.6}px, ${pointerOffset.y * 0.6}px, 0)`,
+          transform: `translate3d(${pointerOffset.x * 0.25}px, ${pointerOffset.y * 0.25}px, 0)`,
         }}
       >
         {theme === 'frutinhas' && <MotionFruitsLayer />}
@@ -47,7 +47,7 @@ const MotionFruitsLayer: React.FC = () => (
   <>
     {/* Orbital kinetic rings top-right */}
     <div className="mv-spin-slow absolute -top-28 -right-24 h-[380px] w-[380px] rounded-full border-2 border-dashed border-[var(--mv-accent)]/35" />
-    <div className="mv-spin-reverse absolute -top-16 -right-12 h-[280px] w-[280px] rounded-full border border-[var(--mv-cta)]/25" />
+    <div className="mv-spin-reverse absolute -top-16 -right-12 h-[280px] w-[280px] rounded-full border border-[var(--mv-sage-deep)]/25" />
 
     {/* Orbital kinetic rings bottom-left */}
     <div className="mv-spin-reverse absolute -bottom-32 -left-24 h-[420px] w-[420px] rounded-full border-2 border-dashed border-[var(--mv-sage-deep)]/25" />
@@ -69,7 +69,7 @@ const MotionFruitsLayer: React.FC = () => (
         <path
           d="M32 16C26 16 24 23 22 30C19 37 18 46 24 52C28 56 36 56 40 52C46 46 45 37 42 30C40 23 38 16 32 16Z"
           fill="var(--mv-tint)"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="2.2"
         />
       </svg>
@@ -92,14 +92,14 @@ const MotionFruitsLayer: React.FC = () => (
           cy="39"
           r="8.5"
           fill="var(--mv-accent)"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="2"
         />
       </svg>
     </div>
 
     <div
-      className="mv-glide-2 absolute top-[52%] left-[3%] hidden h-16 w-16 items-center justify-center rounded-2xl border border-[var(--mv-cta)]/30 bg-[var(--mv-card)]/65 shadow-sm md:flex lg:left-[6%]"
+      className="mv-glide-2 absolute top-[52%] left-[3%] hidden h-16 w-16 items-center justify-center rounded-2xl border border-[var(--mv-accent)]/30 bg-[var(--mv-card)]/65 shadow-sm md:flex lg:left-[6%]"
       style={{ animationDelay: '-6s' }}
     >
       <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
@@ -110,22 +110,22 @@ const MotionFruitsLayer: React.FC = () => (
           ry="12"
           transform="rotate(-42 22 22)"
           fill="var(--mv-tint)"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="2.4"
         />
-        <path d="M29 29L50 50" stroke="var(--mv-cta)" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M29 29L50 50" stroke="var(--mv-sage-deep)" strokeWidth="4.5" strokeLinecap="round" />
       </svg>
     </div>
 
     <div
-      className="mv-glide-1 absolute right-[6%] bottom-[16%] flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--mv-cta)]/35 bg-[var(--mv-card)]/70 shadow-sm backdrop-blur-xs sm:right-[10%]"
+      className="mv-glide-1 absolute right-[6%] bottom-[16%] flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--mv-accent)]/35 bg-[var(--mv-card)]/70 shadow-sm backdrop-blur-xs sm:right-[10%]"
       style={{ animationDelay: '-4.5s' }}
     >
       <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
         <path
           d="M32 18C26 14 15 18 15 31C15 43 23 52 29 52C31 52 32 50 32 50C32 50 33 52 35 52C41 52 49 43 49 31C49 18 38 14 32 18Z"
           fill="var(--mv-tint)"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="2.2"
         />
         <path
@@ -145,7 +145,7 @@ const MotionFruitsLayer: React.FC = () => (
         <path
           d="M14 34H50C50 45 42 52 32 52C22 52 14 45 14 34Z"
           fill="var(--mv-card)"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="2.5"
         />
       </svg>
@@ -179,7 +179,7 @@ const MotionBotanicalLayer: React.FC = () => (
       />
       <path
         d="M160 -40C280 240 60 520 240 940"
-        stroke="var(--mv-cta)"
+        stroke="var(--mv-sage-deep)"
         strokeOpacity="0.28"
         strokeWidth="1.8"
         className="mv-stroke-flow"
@@ -215,7 +215,7 @@ const MotionBotanicalLayer: React.FC = () => (
         <path
           d="M45 58C31 58 22 49 20 38C31 38 41 46 45 58Z"
           fill="var(--mv-tint)"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="1.8"
         />
         <path
@@ -237,12 +237,12 @@ const MotionBotanicalLayer: React.FC = () => (
           d="M72 72C68 46 52 28 20 18C28 50 46 68 72 72Z"
           fill="var(--mv-tint)"
           fillOpacity="0.7"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="2"
         />
         <path
           d="M74 74C58 58 42 40 22 20"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -264,7 +264,7 @@ const MotionConstellationLayer: React.FC = () => (
     />
 
     {/* Shooting star streaks */}
-    <div className="mv-star-streak absolute top-[18%] left-[12%] h-[2px] w-28 rounded-full bg-gradient-to-r from-transparent via-[var(--mv-cta)] to-white/90" />
+    <div className="mv-star-streak absolute top-[18%] left-[12%] h-[2px] w-28 rounded-full bg-gradient-to-r from-transparent via-[var(--mv-accent)] to-white/90" />
     <div
       className="mv-star-streak absolute top-[55%] right-[18%] h-[2px] w-24 rounded-full bg-gradient-to-r from-transparent via-[var(--mv-accent)] to-white/90"
       style={{ animationDelay: '-3.5s' }}
@@ -293,7 +293,7 @@ const MotionConstellationLayer: React.FC = () => (
           d="M26 56H104C116 56 124 48 124 38C124 29 117 21 107 20C103 10 93 4 81 4C67 4 56 12 52 24C49 22 44 21 40 21C27 21 16 30 16 42C16 50 20 56 26 56Z"
           fill="var(--mv-tint)"
           fillOpacity="0.82"
-          stroke="var(--mv-cta)"
+          stroke="var(--mv-sage-deep)"
           strokeOpacity="0.4"
           strokeWidth="1.8"
         />
@@ -339,71 +339,115 @@ const StarIcon: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <path
       d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
-      fill="var(--mv-cta)"
-      fillOpacity="0.55"
+      fill="var(--mv-sage-deep)"
+      fillOpacity="0.45"
     />
   </svg>
 );
 
-/* TEMA D: Motion Ondas & Esferas (Visual Motion Design moderno e fluido) */
+/* TEMA D (Padrão): Creme sereno com mancha orgânica sutil no topo, onda verde-oliva claro no rodapé e cantos leves */
 const MotionWavesAndOrbsLayer: React.FC = () => (
   <>
-    {/* Large morphing ambient gradient spheres */}
-    <div
-      className="mv-blob-motion absolute -top-20 -left-20 h-[440px] w-[440px] rounded-full opacity-75 blur-3xl"
-      style={{
-        background: 'radial-gradient(circle, var(--mv-tint) 0%, transparent 68%)',
-      }}
-    />
-    <div
-      className="mv-blob-motion absolute top-[18%] -right-24 h-[480px] w-[480px] rounded-full opacity-65 blur-3xl"
-      style={{
-        background: 'radial-gradient(circle, var(--mv-sage) 0%, transparent 68%)',
-        animationDelay: '-5s',
-      }}
-    />
-    <div
-      className="mv-blob-motion absolute -bottom-28 left-[28%] h-[420px] w-[420px] rounded-full opacity-65 blur-3xl"
-      style={{
-        background: 'radial-gradient(circle, var(--mv-accent) 0%, transparent 72%)',
-        animationDelay: '-9s',
-      }}
-    />
-
-    {/* Floating geometric motion rings & spheres */}
-    <div className="mv-spin-slow absolute top-[12%] right-[10%] h-40 w-40 rounded-full border-2 border-dashed border-[var(--mv-cta)]/28" />
-    <div className="mv-glide-1 absolute top-[20%] left-[6%] h-14 w-14 rounded-full border border-white/60 bg-gradient-to-br from-[var(--mv-card)]/80 to-[var(--mv-tint)]/70 shadow-sm backdrop-blur-xs" />
-    <div
-      className="mv-glide-2 absolute top-[58%] right-[6%] h-20 w-20 rounded-full border border-white/60 bg-gradient-to-br from-[var(--mv-card)]/75 to-[var(--mv-sage)]/60 shadow-sm backdrop-blur-xs"
-      style={{ animationDelay: '-4s' }}
-    />
-    <div
-      className="mv-glide-1 absolute bottom-[22%] left-[10%] h-10 w-10 rounded-full bg-[var(--mv-accent)]/45 shadow-xs"
-      style={{ animationDelay: '-7s' }}
-    />
-
-    {/* Layered animated bottom waves */}
+    {/* Mancha orgânica bem sutil no topo */}
     <svg
-      className="mv-wave-1 absolute -bottom-4 left-0 w-[115%] max-w-none opacity-65"
-      viewBox="0 0 1440 240"
+      className="absolute -top-8 right-[-8%] w-[420px] max-w-[78vw] opacity-55 sm:w-[540px]"
+      viewBox="0 0 460 320"
       fill="none"
-      preserveAspectRatio="none"
     >
       <path
-        d="M0 120C240 40 480 190 720 115C960 40 1200 175 1440 100V240H0V120Z"
+        d="M110 24C198 -8 336 6 408 74C466 128 456 226 392 272C322 322 204 316 120 274C38 232 -12 152 14 88C34 38 66 40 110 24Z"
         fill="var(--mv-tint)"
       />
     </svg>
+
     <svg
-      className="mv-wave-2 absolute -bottom-6 left-0 w-[115%] max-w-none opacity-55"
-      viewBox="0 0 1440 240"
+      className="absolute -top-12 -left-16 w-[320px] max-w-[65vw] opacity-40 sm:w-[400px]"
+      viewBox="0 0 380 280"
+      fill="none"
+    >
+      <path
+        d="M72 34C144 -6 254 14 318 76C374 130 364 214 302 248C236 284 128 274 64 228C4 186 -16 112 22 66C40 44 50 46 72 34Z"
+        fill="var(--mv-bg-glow-2)"
+      />
+    </svg>
+
+    {/* Poucos elementos leves nos cantos (folhinhas, coraçõezinhos e estrelinhas — opacidade 12% a 18%, fora da área central de leitura) */}
+    <div className="absolute top-[11%] left-[2.5%] opacity-[0.16] sm:left-[4%]">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+        <path
+          d="M10 38C13 22 23 12 40 8C36 25 26 35 10 38Z"
+          fill="var(--mv-accent)"
+        />
+        <path
+          d="M9 39C18 30 28 20 39 9"
+          stroke="var(--mv-sage-deep)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+
+    <div className="absolute top-[18%] left-[7%] hidden opacity-[0.14] md:block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 2L14.2 9.4L21.5 12L14.2 14.6L12 22L9.8 14.6L2.5 12L9.8 9.4L12 2Z"
+          fill="var(--mv-accent)"
+        />
+      </svg>
+    </div>
+
+    <div className="absolute top-[13%] right-[3%] opacity-[0.15] sm:right-[5%]">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.5 6.1 4.5 8.7 4.5C10.3 4.5 11.5 5.3 12 6.4C12.5 5.3 13.7 4.5 15.3 4.5C17.9 4.5 20 6.5 20 9.2C20 14.8 12 20.5 12 20.5Z"
+          fill="var(--mv-ink)"
+        />
+      </svg>
+    </div>
+
+    <div className="absolute top-[22%] right-[6%] hidden opacity-[0.16] md:block">
+      <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+        <path
+          d="M38 38C35 22 25 12 8 8C12 25 22 35 38 38Z"
+          fill="var(--mv-accent)"
+        />
+      </svg>
+    </div>
+
+    <div className="absolute bottom-[13%] left-[3%] opacity-[0.16] sm:bottom-[15%] sm:left-[5%]">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 20.5C12 20.5 4 14.8 4 9.2C4 6.5 6.1 4.5 8.7 4.5C10.3 4.5 11.5 5.3 12 6.4C12.5 5.3 13.7 4.5 15.3 4.5C17.9 4.5 20 6.5 20 9.2C20 14.8 12 20.5 12 20.5Z"
+          fill="var(--mv-accent)"
+        />
+      </svg>
+    </div>
+
+    <div className="absolute right-[3%] bottom-[13%] opacity-[0.17] sm:right-[5%] sm:bottom-[15%]">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 2L14.2 9.4L21.5 12L14.2 14.6L12 22L9.8 14.6L2.5 12L9.8 9.4L12 2Z"
+          fill="var(--mv-sage-deep)"
+        />
+      </svg>
+    </div>
+
+    {/* Onda suave em verde-oliva claro no rodapé de cada tela */}
+    <svg
+      className="absolute -bottom-1 left-0 h-[115px] w-full sm:h-[145px]"
+      viewBox="0 0 1440 160"
       fill="none"
       preserveAspectRatio="none"
     >
       <path
-        d="M0 165C300 105 600 215 920 145C1180 90 1320 160 1440 135V240H0V165Z"
+        d="M0 78C260 22 520 120 790 68C1040 20 1260 98 1440 54V160H0V78Z"
+        fill="var(--mv-tint)"
+        fillOpacity="0.85"
+      />
+      <path
+        d="M0 108C310 62 620 148 940 94C1165 56 1320 104 1440 86V160H0V108Z"
         fill="var(--mv-sage)"
-        fillOpacity="0.65"
+        fillOpacity="0.72"
       />
     </svg>
   </>

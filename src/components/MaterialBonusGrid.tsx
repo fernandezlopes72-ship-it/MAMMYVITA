@@ -15,29 +15,29 @@ const COMPLEMENTARY_MATERIALS: MaterialItem[] = [
     id: 'cardapios',
     title: 'CARDÁPIOS',
     subtitle: 'Cardápio semanal pronto para organizar as refeições do bebê.',
-    imageSrc: '/assets/aistudio/CARDAPIOS_1cf6ea72.png',
-    imageAlt: 'Capa do material digital Cardápio Semanal Pronto para Bebês',
+    imageSrc: '/assets/aistudio/capa-cardapio-semanal.png_4ca6a467.jpeg',
+    imageAlt: 'Capa ilustrada do material digital Cardápio Semanal',
   },
   {
     id: 'planners',
     title: 'PLANNERS',
-    subtitle: 'Plano de refeições de 30 dias com sugestões para café, almoço e lanches.',
-    imageSrc: '/assets/aistudio/PLANNERS_033cd571.png',
-    imageAlt: 'Capa e páginas internas do Plano de Refeições Completo de 30 Dias',
+    subtitle: 'Planners semanais de refeições com sugestões para café da manhã, almoço e lanches.',
+    imageSrc: '/assets/aistudio/capa-planners.png_7299700e.jpeg',
+    imageAlt: 'Capa ilustrada do material digital Cardápio e Planners',
   },
   {
-    id: 'guias-alimentar',
-    title: 'GUIAS ALIMENTAR',
-    subtitle: 'Guia completo de apoio da amamentação à introdução alimentar.',
-    imageSrc: '/assets/aistudio/GUIAS_ALIMENTAR_6bfc7d6f.png',
-    imageAlt: 'Capa do material digital Guia Completo para Alimentação de Bebês',
+    id: 'guia-alimentar',
+    title: 'GUIA ALIMENTAR',
+    subtitle: 'Guia passo a passo para conduzir cada fase da introdução alimentar com segurança.',
+    imageSrc: '/assets/aistudio/capa-guia-alimentar.png_d5b88190.jpeg',
+    imageAlt: 'Capa ilustrada do material digital Guia Alimentar Passo a Passo',
   },
   {
     id: 'tabela-alimentos',
     title: 'TABELA DE ALIMENTOS',
     subtitle: 'Tabela ilustrada de alimentos por idade para consultas rápidas.',
-    imageSrc: '/assets/aistudio/TABELA_DE_ALIMENTOS_cc9fc216.png',
-    imageAlt: 'Capa do material digital Tabela de Alimentos por Idade',
+    imageSrc: '/assets/aistudio/capa-tabela-de-alimentos.png_fb4330dc.jpeg',
+    imageAlt: 'Capa ilustrada do material digital Tabela de Alimentos por Idade',
   },
 ];
 
@@ -74,10 +74,8 @@ export const MaterialBonusGrid: React.FC<MaterialBonusGridProps> = ({ compact = 
                 <img
                   src={item.imageSrc}
                   alt={item.imageAlt}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
                   onError={() => markFailed(item.id)}
-                  className="h-full w-full object-contain drop-shadow-sm"
+                  className="h-full w-full rounded-xl object-contain drop-shadow-sm"
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-[var(--mv-tint)]/45 p-4 text-center">
