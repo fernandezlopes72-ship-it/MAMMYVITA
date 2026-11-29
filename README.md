@@ -1,6 +1,6 @@
 # MamyVitta — Quiz Funnel & Oferta Digital
 
-Funil interativo de introdução alimentar infantil da **MamyVitta**, composto por tela de boas-vindas, quiz com 7 perguntas de pontuação determinística, página de resultado personalizado para 4 perfis, página de oferta do eBook **500 Receitas para Introdução Alimentar** (R$ 9,90) com os 4 materiais bônus ilustrados e rastreamento configurável via Meta Pixel e Google Analytics 4.
+Funil interativo de introdução alimentar infantil da **MamyVitta**, composto por tela de boas-vindas, quiz com 7 perguntas de pontuação determinística, página de resultado personalizado para 4 perfis, página de oferta do eBook **500 Receitas para Introdução Alimentar** (R$ 19,90) com os 4 materiais bônus ilustrados e rastreamento configurável via Meta Pixel e Google Analytics 4.
 
 ## Tecnologias
 
