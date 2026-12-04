@@ -84,8 +84,11 @@ function getInitialBgTheme(): BackgroundThemeId {
 function getInitialPreviewMode(confirmedTxId: string | null): PreviewMode {
   if (confirmedTxId) return 'funnel';
   const params = getUrlParams();
-  if (params?.get('view') === 'tudo') return 'open';
-  return 'funnel';
+  const viewParam = params?.get('view');
+  if (viewParam === 'funil' || viewParam === 'oferta' || viewParam === 'resultado') {
+    return 'funnel';
+  }
+  return 'open';
 }
 
 export default function App() {

@@ -18,8 +18,8 @@ const rawGa4Id = (import.meta.env.VITE_GA4_MEASUREMENT_ID ?? '').trim();
 export const funnelConfig: FunnelConfig = {
   brandName: 'MamyVitta',
   productName: '500 Receitas para Introdução Alimentar',
-  priceFormatted: 'R$ 19,90',
-  priceNumeric: 19.9,
+  priceFormatted: 'R$ 9,90',
+  priceNumeric: 9.9,
   currency: 'BRL',
   checkoutUrl: rawCheckoutUrl,
   metaPixelId: rawMetaPixelId,
