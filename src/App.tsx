@@ -84,11 +84,8 @@ function getInitialBgTheme(): BackgroundThemeId {
 function getInitialPreviewMode(confirmedTxId: string | null): PreviewMode {
   if (confirmedTxId) return 'funnel';
   const params = getUrlParams();
-  const viewParam = params?.get('view');
-  if (viewParam === 'funil' || viewParam === 'oferta' || viewParam === 'resultado') {
-    return 'funnel';
-  }
-  return 'open';
+  if (params?.get('view') === 'tudo') return 'open';
+  return 'funnel';
 }
 
 export default function App() {
@@ -131,28 +128,49 @@ export default function App() {
     return evaluation ?? evaluateQuiz(SAMPLE_PREVIEW_ANSWERS);
   }, [evaluation]);
 
+  const isInitialMountRef = useRef(true);
+  const hasTrackedViewContentRef = useRef(false);
+
   useEffect(() => {
-    trackPageView(window.location.pathname + window.location.search);
     if (confirmedTxId) {
       trackConfirmedPurchase(confirmedTxId);
     }
   }, [confirmedTxId]);
 
   useEffect(() => {
+    const isInitialMount = isInitialMountRef.current;
+    isInitialMountRef.current = false;
+
+    const triggerViewContentOnce = (profileId?: string) => {
+      if (!hasTrackedViewContentRef.current) {
+        hasTrackedViewContentRef.current = true;
+        trackViewContent(profileId);
+      }
+    };
+
     if (previewMode === 'open') {
-      trackViewContent(previewEvaluation.profile.id);
+      triggerViewContentOnce(previewEvaluation.profile.id);
       return;
     }
 
     if (view === 'offer') {
-      trackViewContent(evaluation?.profile.id);
-      trackPageView('/oferta', 'MamyVitta — 500 Receitas para Introdução Alimentar');
+      triggerViewContentOnce(evaluation?.profile.id);
+      if (!isInitialMount) {
+        trackPageView('/oferta', 'MamyVitta — 500 Receitas para Introdução Alimentar');
+      }
     } else if (view === 'result') {
-      trackPageView('/resultado', 'MamyVitta — Seu Perfil Alimentar');
+      triggerViewContentOnce(evaluation?.profile.id);
+      if (!isInitialMount) {
+        trackPageView('/resultado', 'MamyVitta — Seu Perfil Alimentar');
+      }
     } else if (view === 'quiz') {
-      trackPageView(`/quiz/pergunta-${currentQuestionIndex + 1}`);
+      if (!isInitialMount) {
+        trackPageView(`/quiz/pergunta-${currentQuestionIndex + 1}`);
+      }
     } else if (view === 'welcome') {
-      trackPageView('/');
+      if (!isInitialMount) {
+        trackPageView('/');
+      }
     }
   }, [previewMode, view, currentQuestionIndex, evaluation?.profile.id, previewEvaluation.profile.id]);
 

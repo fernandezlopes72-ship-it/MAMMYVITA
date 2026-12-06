@@ -10,9 +10,10 @@ export interface FunnelConfig {
 }
 
 const DEFAULT_CHECKOUT_URL = 'https://pay.cakto.com.br/rp7km5o_1345717';
+const META_PIXEL_ID = '1155526833547030';
 
 const rawCheckoutUrl = (import.meta.env.VITE_CHECKOUT_URL ?? '').trim() || DEFAULT_CHECKOUT_URL;
-const rawMetaPixelId = (import.meta.env.VITE_META_PIXEL_ID ?? '').trim();
+const rawMetaPixelId = META_PIXEL_ID;
 const rawGa4Id = (import.meta.env.VITE_GA4_MEASUREMENT_ID ?? '').trim();
 
 export const funnelConfig: FunnelConfig = {

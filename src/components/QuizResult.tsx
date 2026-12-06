@@ -200,7 +200,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ evaluation, onGoToOffer 
               <div className="mb-5 flex justify-center">
                 <div className="aspect-[9/16] w-full overflow-hidden rounded-2xl border border-[#EAE2D0] bg-black shadow-sm sm:h-[480px] sm:max-h-[480px] sm:w-auto">
                   <video
-                    src="/assets/aistudio/WhatsApp_Video_2026-12-02_at_21.01.56_380b61c6.mp4"
+                    src="/assets/aistudio/WhatsApp_Video_2026-12-04_at_11.02.29_b5b600d3.mp4"
                     controls
                     playsInline
                     preload="metadata"

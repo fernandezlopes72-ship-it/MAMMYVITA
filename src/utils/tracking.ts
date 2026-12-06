@@ -31,7 +31,12 @@ export function initTracking(): void {
 }
 
 function initMetaPixel(pixelId: string): void {
-  if (window.fbq) return;
+  if (
+    window.fbq ||
+    document.querySelector('script[src*="connect.facebook.net/en_US/fbevents.js"]')
+  ) {
+    return;
+  }
 
   const fbq = function (...args: unknown[]) {
     if (fbq.callMethod) {
