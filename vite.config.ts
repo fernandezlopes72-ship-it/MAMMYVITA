@@ -27,6 +27,39 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'serve-static-upsell-route',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const urlPath = req.url?.split('?')[0];
+            if (urlPath === '/upsell' || urlPath === '/upsell/') {
+              const upsellHtmlPath = path.resolve(__dirname, 'public/upsell/index.html');
+              if (fs.existsSync(upsellHtmlPath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                res.end(fs.readFileSync(upsellHtmlPath, 'utf-8'));
+                return;
+              }
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const urlPath = req.url?.split('?')[0];
+            if (urlPath === '/upsell' || urlPath === '/upsell/') {
+              const upsellHtmlPath = path.resolve(__dirname, 'dist/upsell/index.html');
+              if (fs.existsSync(upsellHtmlPath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                res.end(fs.readFileSync(upsellHtmlPath, 'utf-8'));
+                return;
+              }
+            }
+            next();
+          });
+        },
+      },
     ],
     resolve: {
       alias: {

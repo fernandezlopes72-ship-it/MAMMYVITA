@@ -4,7 +4,15 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|src/assets/|favicon\\.ico).*)",
+      "source": "/upsell",
+      "destination": "/upsell/index.html"
+    },
+    {
+      "source": "/upsell/",
+      "destination": "/upsell/index.html"
+    },
+    {
+      "source": "/((?!assets/|src/assets/|upsell|favicon\\.ico).*)",
       "destination": "/index.html"
     }
   ],
