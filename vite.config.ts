@@ -32,7 +32,7 @@ export default defineConfig(() => {
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             const urlPath = req.url?.split('?')[0];
-            if (urlPath === '/upsell' || urlPath === '/upsell/') {
+            if (urlPath === '/' || urlPath === '/upsell' || urlPath === '/upsell/') {
               const upsellHtmlPath = path.resolve(__dirname, 'public/upsell/index.html');
               if (fs.existsSync(upsellHtmlPath)) {
                 res.statusCode = 200;
